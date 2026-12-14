@@ -42,10 +42,11 @@ main { padding-top: 0; }
 .skill { display: inline-flex; align-items: center; gap: 7px; border: 1px solid #000; padding: 7px 9px; font-size: 11px; font-weight: 700; }
 .skill-icon { flex: 0 0 19px; width: 19px; height: 19px; }
 .timeline { border-top: 1px solid #000; margin-top: 28px; }
-.timeline-item { display: grid; grid-template-columns: 112px minmax(0, 1fr) minmax(0, 1.35fr) 180px; gap: 20px; align-items: start; padding: 20px 0; border-bottom: 1px solid #000; }
-.experience-logo { width: 112px; min-height: 64px; display: flex; align-items: flex-start; justify-content: flex-start; }
-.experience-logo img { width: 100%; height: 64px; object-fit: contain; object-position: left top; }
+.timeline-item { display: grid; grid-template-columns: 112px minmax(180px, 1.05fr) minmax(0, 1.35fr) 180px; gap: 20px; align-items: start; padding: 20px 0; border-bottom: 1px solid #000; }
+.experience-logo { width: 88px; height: 88px; display: flex; align-items: center; justify-content: center; border: 1px solid #000; border-radius: 50%; overflow: hidden; }
+.experience-logo img { width: 100%; height: 100%; padding: 12px; object-fit: contain; object-position: center; }
 .experience-role { min-width: 0; }
+.experience-details { min-width: 0; }
 .timeline-date { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .timeline-item h3 { margin: 0; font-size: 17px; letter-spacing: -.03em; }
 .timeline-item p { margin: 0; font-size: 13px; line-height: 1.55; }
@@ -89,7 +90,7 @@ main { padding-top: 0; }
 .detail-stack { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
 .detail-stack span { border: 1px solid #000; padding: 8px 10px; font-size: 11px; font-weight: 700; }
 .detail-features { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.8; }
-@media (max-width: 900px) { .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 28px; } .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .timeline-item { grid-template-columns: 88px minmax(0, 1fr) minmax(0, 1.2fr) 125px; gap: 14px; } .experience-logo { width: 88px; } }
+@media (max-width: 900px) { .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 28px; } .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .timeline-item { grid-template-columns: 88px minmax(145px, 1fr) minmax(0, 1.15fr) 125px; gap: 14px; } .experience-logo { width: 72px; height: 72px; } .experience-logo img { padding: 10px; } }
 @media (max-width: 760px) { .nav-inner { height: 62px; padding: 0 18px; } main { padding-top: 62px; } .nav-links { display: none; position: absolute; top: 62px; left: 0; right: 0; background: #fff; border-bottom: 1px solid #000; padding: 18px; flex-direction: column; align-items: flex-start; } .nav-links.open { display: flex; } .menu-button { display: block; } .section { padding: 58px 18px; } .hero { padding: 0 18px; } .hero-stage { min-height: calc(100svh - 62px); } .hero-name { font-size: clamp(42px, 14vw, 78px); line-height: .86; } .hero-portrait { width: min(56vw, 270px); height: min(66vw, 350px); left: 50%; right: auto; transform: translateX(-50%); bottom: 0; } .hero-support { grid-template-columns: 1fr; gap: 32px; padding: 52px 0 34px; } .hero-copy { max-width: 90%; } .projects-grid { grid-template-columns: 1fr; } .project-image { height: auto; aspect-ratio: 1.65; } .education, .footer, .detail-meta { flex-direction: column; align-items: flex-start; } .detail-hero { padding: 48px 18px 24px; } .detail-body { padding: 46px 18px; gap: 28px; } .detail-body h2 { font-size: 27px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 @media (max-width: 900px) { .hero { padding-top: 48px; } .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(250px, .78fr); gap: 34px; } .hero-name { font-size: clamp(46px, 7.2vw, 78px); } .hero-visual { width: min(100%, 320px); } }
@@ -106,13 +107,9 @@ html.dark .project-card:hover { background: #111; }
 html.dark .button { background: #fff; color: #000; border-color: #fff; }
 html.dark .button:hover { background: #000; color: #fff; }
 html.dark .project-image { border-color: #fff; }
-.theme-toggle { width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; padding: 0; color: inherit; background: transparent; border: 1px solid #000; border-radius: 0; box-shadow: none; transition: background-color .2s, color .2s; }
-.theme-toggle [data-part="bite"] { transform: translate(10px, -10px); }
-.theme-toggle [data-part="disc"] { transform-origin: 12px 12px; transform-box: view-box; }
-.theme-toggle [data-part="ray"] { transform-origin: 12px 12px; transform-box: view-box; opacity: 1; }
-html.dark .theme-toggle [data-part="bite"] { transform: translate(0, 0); }
-html.dark .theme-toggle [data-part="disc"] { transform: scale(1.8); }
-html.dark .theme-toggle [data-part="ray"] { transform: scale(.5); opacity: 0; }
+.theme-toggle { width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; padding: 0; color: #000; background: transparent; border: none; border-radius: 9999px; box-shadow: none; transition: background-color .2s, color .2s; }
+.theme-icon { display: block; width: 20px; height: 20px; transition: color .2s ease; }
+html.dark .theme-toggle { color: #fff; }
 .theme-toggle:hover { background: #000; color: #fff; }
 .theme-toggle:focus-visible, .menu-button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 html.dark .theme-toggle:hover { background: #fff; color: #000; }
@@ -137,9 +134,10 @@ html.dark .nav-indicator { background: #fff; }
   .hero-meta { gap: 8px 16px; margin-top: 22px; font-size: 10px; line-height: 1.4; }
   .hero-scroll { margin-top: 28px; }
   .section { scroll-margin-top: 82px; }
-  .timeline-item { grid-template-columns: 72px minmax(0, 1fr); gap: 12px; }
-  .experience-logo { width: 72px; min-height: 52px; }
-  .experience-logo img { height: 52px; }
-  .experience-role { grid-column: 2; }
-  .timeline-date { grid-column: 2; }
+  .timeline-item { grid-template-columns: 64px minmax(0, 1fr); gap: 12px; }
+  .experience-logo { width: 56px; height: 56px; grid-column: 1; grid-row: 1; }
+  .experience-logo img { padding: 8px; }
+  .experience-role { grid-column: 2; grid-row: 1; }
+  .experience-details { grid-column: 2; grid-row: 2; }
+  .timeline-date { grid-column: 2; grid-row: 3; }
 }
