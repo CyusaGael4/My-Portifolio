@@ -53,7 +53,7 @@ export default function SiteNav() {
 
   return <header className={`site-nav ${expanded ? "is-expanded" : ""}`}>
     <div className="nav-pill">
-      <Link className="wordmark" href="/#home" aria-label="RCG home">RCG / 26</Link>
+      <Link className="wordmark" href="/#home" aria-label="RCG home">RCG</Link>
       <button className="nav-current" type="button" aria-label={expanded ? "Close navigation" : "Open navigation"} aria-expanded={expanded} aria-controls="primary-navigation" onClick={() => setExpanded((value) => !value)}>{labels[active]}</button>
       <nav className="nav-links" id="primary-navigation" aria-label="Primary navigation" ref={navRef}>
         <span className="nav-indicator" aria-hidden="true" style={{ transform: `translateX(${indicator.left}px)`, width: `${indicator.width}px` }} />

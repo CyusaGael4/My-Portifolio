@@ -46,7 +46,7 @@ html.dark .skill[data-skill="MySQL"] .skill-icon { color: #8fc7e8 !important; }
 html.dark .skill[data-skill="PostgreSQL"] .skill-icon { color: #8aa8ff !important; }
 .timeline { border-top: 1px solid #000; margin-top: 28px; }
 .timeline-item { display: grid; grid-template-columns: 112px minmax(180px, 1.05fr) minmax(0, 1.35fr) 180px; gap: 20px; align-items: start; padding: 20px 0; border-bottom: 1px solid #000; }
-.experience-logo { width: 88px; height: 88px; display: flex; align-items: center; justify-content: center; border: 1px solid #000; border-radius: 50%; overflow: hidden; }
+.experience-logo { width: 88px; height: 88px; display: flex; align-items: center; justify-content: center; border-radius: 50%; overflow: hidden; }
 .experience-logo img { width: 100%; height: 100%; padding: 12px; border-radius: 50%; object-fit: contain; object-position: center; }
 .experience-role { min-width: 0; }
 .experience-details { min-width: 0; }
@@ -68,9 +68,7 @@ html.dark .skill[data-skill="PostgreSQL"] .skill-icon { color: #8aa8ff !importan
 .project-content { padding: 16px; display: flex; flex: 1; flex-direction: column; }
 .project-content h3 { margin: 0 0 7px; font-size: 23px; letter-spacing: -.06em; }
 .project-content p { margin: 0 0 14px; font-size: 12px; line-height: 1.5; }
-.project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 12px; }
-.project-tags span { font-size: 10px; font-weight: 800; border-bottom: 1px solid #000; padding-bottom: 4px; }
-.card-links { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; }
+.card-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; margin: 16px; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; }
 .card-links a:first-child { text-decoration: underline; text-underline-offset: 4px; }
 .contact-links { display: grid; gap: 0; margin-top: 20px; border-top: 1px solid #000; }
 .contact-link { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #000; font-size: 13px; }
@@ -107,7 +105,7 @@ html.dark .site-nav, html.dark .nav-links.open { background: #000; border-color:
 html.dark .nav-cta { border-color: #fff; }
 html.dark .hero-copy p, html.dark .muted { color: #fff; }
 html.dark .about-grid, html.dark .contact-grid, html.dark .skills-grid, html.dark .skill-row, html.dark .timeline, html.dark .timeline-item, html.dark .education, html.dark .project-card, html.dark .contact-links, html.dark .contact-link, html.dark .detail-meta, html.dark .detail-image, html.dark .detail-stack span, html.dark .line { border-color: #fff; }
-html.dark .skill, html.dark .project-tags span { border-color: #fff; }
+html.dark .skill { border-color: #fff; }
 html.dark .project-card:hover { background: #111; }
 html.dark .button { background: #fff; color: #000; border-color: #fff; }
 html.dark .button:hover { background: #000; color: #fff; }
