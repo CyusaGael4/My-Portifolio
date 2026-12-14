@@ -7,5 +7,5 @@ import ThemeToggle from "./ThemeToggle";
 const links = ["about", "skills", "experience", "education", "projects", "contact"];
 export default function SiteNav() {
   const [open, setOpen] = useState(false);
-  return <header className="site-nav"><div className="nav-inner"><Link className="wordmark" href="/#home">RCG</Link><button className="menu-button" aria-label="Toggle navigation" onClick={() => setOpen(!open)}>{open ? <X size={22}/> : <Menu size={22}/>}</button><nav className={`nav-links ${open ? "open" : ""}`}>{links.map((link) => <Link href={`/#${link}`} key={link} onClick={() => setOpen(false)}>{link}</Link>)}<ThemeToggle /></nav></div></header>;
+  return <header className="site-nav"><div className="nav-inner"><Link className="wordmark" href="/#home">RCG / 26</Link><button className="menu-button" aria-label="Toggle navigation" onClick={() => setOpen(!open)}>{open ? <X size={22}/> : <Menu size={22}/>}</button><nav className={`nav-links ${open ? "open" : ""}`}>{links.map((link) => <Link href={`/#${link}`} key={link} onClick={() => setOpen(false)}>{link}</Link>)}<ThemeToggle /></nav></div></header>;
 }

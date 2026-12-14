@@ -1,8 +1,8 @@
 "use client";
 
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 
-type Theme = "light" | "dark";
+export type Theme = "light" | "dark";
 type ThemeContextValue = { theme: Theme; setTheme: (theme: Theme) => void; toggleTheme: () => void };
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
@@ -16,10 +16,12 @@ export function ThemeProvider({ children }: Readonly<{ children: React.ReactNode
     document.documentElement.style.colorScheme = next;
   }, []);
   const setTheme = (next: Theme) => {
-    const apply = () => { setThemeState(next); window.localStorage.setItem("theme", next); document.documentElement.classList.toggle("dark", next === "dark"); document.documentElement.style.colorScheme = next; };
-    if (document.startViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.startViewTransition(apply); else apply();
+    setThemeState(next);
+    window.localStorage.setItem("theme", next);
+    document.documentElement.classList.toggle("dark", next === "dark");
+    document.documentElement.style.colorScheme = next;
   };
-  const value = useMemo(() => ({ theme, setTheme, toggleTheme: () => setTheme(theme === "dark" ? "light" : "dark") }), [theme]);
+  const value = { theme, setTheme, toggleTheme: () => setTheme(theme === "dark" ? "light" : "dark") };
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
 
