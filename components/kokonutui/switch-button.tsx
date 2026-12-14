@@ -297,7 +297,7 @@ export default function SwitchButton({
             cy="7"
             data-part="bite"
             fill="black"
-            r="7.5"
+            r="8"
           />
         </mask>
         <g mask={`url(#${maskId})`}>
@@ -307,10 +307,10 @@ export default function SwitchButton({
             cy="12"
             data-part="disc"
             fill="currentColor"
-            r="4.75"
+            r="5.5"
           />
         </g>
-        <g stroke="currentColor" strokeLinecap="round" strokeWidth="2">
+        <g stroke="currentColor" strokeLinecap="round" strokeWidth="2.4">
           {RAYS.map((ray, index) => (
             <line
               className="origin-[12px_12px] [transform-box:view-box] dark:scale-50 dark:opacity-0"
