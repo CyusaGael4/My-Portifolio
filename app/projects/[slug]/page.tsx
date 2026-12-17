@@ -14,7 +14,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const project = projects.find((item) => item.slug === slug);
-  return project ? { title: `${project.name} | Rudasingwa Cyusa Gael`, description: project.description } : {};
+  return project ? {
+    title: `${project.name} | Rudasingwa Cyusa Gael`,
+    description: project.description,
+    openGraph: {
+      title: `${project.name} | Rudasingwa Cyusa Gael`,
+      description: project.description,
+    },
+  } : {};
 }
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {

@@ -1,8 +1,11 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 export default function RevealObserver() {
+  const pathname = usePathname();
+
   useEffect(() => {
     const root = document.documentElement;
     const targets = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
@@ -23,7 +26,7 @@ export default function RevealObserver() {
 
     targets.forEach((target) => observer.observe(target));
     return () => observer.disconnect();
-  }, []);
+  }, [pathname]);
 
   return null;
 }

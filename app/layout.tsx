@@ -16,10 +16,10 @@ export const metadata: Metadata = {
   title: "Rudasingwa Cyusa Gael | Full-Stack Software Engineer",
   description: "Portfolio of Rudasingwa Cyusa Gael, a junior Full-Stack Software Engineer and UI/UX designer in Kigali, Rwanda.",
   icons: { icon: "/R Favicon.png", shortcut: "/R Favicon.png", apple: "/R Favicon.png" },
-  openGraph: { title: "Rudasingwa Cyusa Gael", description: "Full-Stack Software Engineer | UI/UX Designer", images: ["/images/portrait.png"] },
+  openGraph: { title: "Rudasingwa Cyusa Gael", description: "Full-Stack Software Engineer | UI/UX Designer" },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const themeScript = `(() => { try { const saved = localStorage.getItem("theme"); const theme = saved === "dark" || saved === "light" ? saved : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); document.documentElement.classList.toggle("dark", theme === "dark"); document.documentElement.style.colorScheme = theme; } catch {} })()`;
+  const themeScript = `(() => { try { const saved = sessionStorage.getItem("theme"); const theme = saved === "dark" || saved === "light" ? saved : "light"; document.documentElement.classList.toggle("dark", theme === "dark"); document.documentElement.style.colorScheme = theme; } catch {} })()`;
   return <html lang="en" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head><body className={montserrat.variable}><ThemeProvider><RevealObserver />{children}</ThemeProvider></body></html>;
 }

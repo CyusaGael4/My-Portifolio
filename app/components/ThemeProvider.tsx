@@ -9,15 +9,24 @@ const ThemeContext = createContext<ThemeContextValue | null>(null);
 export function ThemeProvider({ children }: Readonly<{ children: React.ReactNode }>) {
   const [theme, setThemeState] = useState<Theme>("light");
   useEffect(() => {
-    const saved = window.localStorage.getItem("theme");
-    const next = saved === "dark" || saved === "light" ? saved : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    let saved: string | null = null;
+    try {
+      saved = window.sessionStorage.getItem("theme");
+    } catch {
+      saved = null;
+    }
+    const next = saved === "dark" || saved === "light" ? saved : "light";
     setThemeState(next);
     document.documentElement.classList.toggle("dark", next === "dark");
     document.documentElement.style.colorScheme = next;
   }, []);
   const setTheme = (next: Theme) => {
     setThemeState(next);
-    window.localStorage.setItem("theme", next);
+    try {
+      window.sessionStorage.setItem("theme", next);
+    } catch {
+      // Storage can be unavailable (private mode or restricted iframes); keep the in-memory theme.
+    }
     document.documentElement.classList.toggle("dark", next === "dark");
     document.documentElement.style.colorScheme = next;
   };
