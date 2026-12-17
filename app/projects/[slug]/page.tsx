@@ -20,6 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     openGraph: {
       title: `${project.name} | Rudasingwa Cyusa Gael`,
       description: project.description,
+      images: [{ url: "/R Favicon.png", width: 32, height: 32, alt: "Rudasingwa Cyusa Gael favicon" }],
     },
   } : {};
 }
