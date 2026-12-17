@@ -39,6 +39,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <div><p>{project.purpose}</p><p style={{ marginTop: 22 }}>{project.description}</p><h3 className="detail-subheading">Technology stack</h3><div className="detail-stack">{project.technologies.map((tech) => <span key={tech}>{tech}</span>)}</div><h3 className="detail-subheading">Features</h3><ul className="detail-features">{project.features.map((feature) => <li key={feature}>{feature}</li>)}</ul></div>
       </section>
     </main>
-    <footer className="footer"><span>© {new Date().getFullYear()} Rudasingwa Cyusa Gael. All rights reserved.</span><span>Engineered in Kigali, Rwanda</span></footer>
+    <footer className="footer"><div className="footer-inner"><span>© {new Date().getFullYear()} Rudasingwa Cyusa Gael. All rights reserved.</span><span>Engineered in Kigali, Rwanda</span></div></footer>
   </>;
 }
