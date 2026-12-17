@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
-import { Montserrat } from "next/font/google";
+import localFont from "next/font/local";
 import { ThemeProvider } from "./components/ThemeProvider";
 import "./globals.css";
 
-const montserrat = Montserrat({ subsets: ["latin"], variable: "--font-montserrat", weight: ["400", "500", "600", "700", "800"] });
+const montserrat = localFont({
+  src: "./fonts/Montserrat-Variable.ttf",
+  variable: "--font-montserrat",
+  weight: "100 900",
+  style: "normal",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "Rudasingwa Cyusa Gael | Full-Stack Developer",

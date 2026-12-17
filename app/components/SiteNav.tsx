@@ -13,6 +13,7 @@ export default function SiteNav() {
   const [active, setActive] = useState("home");
   const [expanded, setExpanded] = useState(false);
   const [indicator, setIndicator] = useState({ left: 0, width: 0 });
+  const headerRef = useRef<HTMLElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const itemRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
 
@@ -48,18 +49,33 @@ export default function SiteNav() {
     return () => document.removeEventListener("keydown", closeOnEscape);
   }, []);
 
+  useEffect(() => {
+    const closeOnOutsideTap = (event: PointerEvent) => {
+      if (expanded && headerRef.current && !headerRef.current.contains(event.target as Node)) setExpanded(false);
+    };
+    document.addEventListener("pointerdown", closeOnOutsideTap);
+    return () => document.removeEventListener("pointerdown", closeOnOutsideTap);
+  }, [expanded]);
+
   const hrefFor = (link: string) => pathname === "/" ? `#${link}` : `/#${link}`;
   const handleSelect = (link: string) => { setActive(link); setExpanded(false); };
 
-  return <header className={`site-nav ${expanded ? "is-expanded" : ""}`}>
+  return <header ref={headerRef} className={`site-nav ${expanded ? "is-expanded" : ""}`}>
     <div className="nav-pill">
-      <Link className="wordmark" href="/#home" aria-label="RCG home">RCG</Link>
-      <button className="nav-current" type="button" aria-label={expanded ? "Close navigation" : "Open navigation"} aria-expanded={expanded} aria-controls="primary-navigation" onClick={() => setExpanded((value) => !value)}>{labels[active]}</button>
+      <div className="nav-header">
+        <Link className="wordmark" href="/#home" aria-label="RCG home">RCG</Link>
+        <button className="nav-current" type="button" aria-label={expanded ? "Close navigation" : "Open navigation"} aria-expanded={expanded} aria-controls="primary-navigation" onClick={() => setExpanded((value) => !value)}>{labels[active]}</button>
+        <button className="menu-button" type="button" aria-label={expanded ? "Close navigation" : "Open navigation"} aria-expanded={expanded} aria-controls="primary-navigation" onClick={() => setExpanded((value) => !value)}>
+          <svg className="menu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            {expanded ? <><path d="M5 5l14 14" /><path d="M19 5L5 19" /></> : <><path d="M4 7h16" /><path d="M4 12h16" /><path d="M4 17h16" /></>}
+          </svg>
+        </button>
+        <ThemeToggle />
+      </div>
       <nav className="nav-links" id="primary-navigation" aria-label="Primary navigation" ref={navRef}>
         <span className="nav-indicator" aria-hidden="true" style={{ transform: `translateX(${indicator.left}px)`, width: `${indicator.width}px` }} />
         {links.map((link) => <Link ref={(element) => { itemRefs.current[link] = element; }} className={active === link ? "active" : ""} href={hrefFor(link)} key={link} onClick={() => handleSelect(link)}>{labels[link]}</Link>)}
       </nav>
-      <ThemeToggle />
     </div>
   </header>;
 }

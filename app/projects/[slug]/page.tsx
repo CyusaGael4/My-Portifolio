@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import SiteNav from "../../components/SiteNav";
+import DeviceMockups from "../../components/DeviceMockups";
 import { projects } from "../../data";
 
 export function generateStaticParams() {
@@ -24,14 +25,15 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   return <>
     <SiteNav />
     <main>
-      <section className="detail-hero">
+      <div className="case-study-top">
         <Link className="back-link" href="/#projects"><ArrowLeft size={15} aria-hidden="true" /> Back to Projects</Link>
-        <span className="eyebrow">Case study / {project.category}</span>
+        <DeviceMockups project={project} />
+      </div>
+      <section className="detail-hero case-study-copy">
         <h1>{project.name}</h1>
         <p className="detail-intro">{project.description}</p>
         <div className="detail-meta"><span>{project.category}</span><a href={project.demo} target="_blank" rel="noreferrer">Visit live demo <ArrowUpRight size={13} aria-hidden="true" /></a></div>
       </section>
-      <div className="section detail-visual" style={{ paddingTop: 0 }}><Image className="detail-image" src={project.image} alt={`${project.name} interface screenshot`} width={1900} height={950} /></div>
       <section className="detail-body">
         <div><span className="eyebrow">Overview</span><h2>What this project does.</h2></div>
         <div><p>{project.purpose}</p><p style={{ marginTop: 22 }}>{project.description}</p><h3 className="detail-subheading">Technology stack</h3><div className="detail-stack">{project.technologies.map((tech) => <span key={tech}>{tech}</span>)}</div><h3 className="detail-subheading">Features</h3><ul className="detail-features">{project.features.map((feature) => <li key={feature}>{feature}</li>)}</ul></div>
