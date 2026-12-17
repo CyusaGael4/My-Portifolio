@@ -12,9 +12,10 @@ const montserrat = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Rudasingwa Cyusa Gael | Full-Stack Developer",
-  description: "Portfolio of Rudasingwa Cyusa Gael, a junior full-stack developer and UI/UX designer in Kigali, Rwanda.",
-  openGraph: { title: "Rudasingwa Cyusa Gael", description: "Full-Stack Developer | UI/UX Designer", images: ["/images/portrait.png"] },
+  title: "Rudasingwa Cyusa Gael | Full-Stack Software Engineer",
+  description: "Portfolio of Rudasingwa Cyusa Gael, a junior Full-Stack Software Engineer and UI/UX designer in Kigali, Rwanda.",
+  icons: { icon: "/R Favicon.png", shortcut: "/R Favicon.png", apple: "/R Favicon.png" },
+  openGraph: { title: "Rudasingwa Cyusa Gael", description: "Full-Stack Software Engineer | UI/UX Designer", images: ["/images/portrait.png"] },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
