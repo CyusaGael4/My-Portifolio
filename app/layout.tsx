@@ -13,6 +13,8 @@ const montserrat = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://cyusagael.vercel.app"),
+  verification: { google: "qV66My2p2Pct9b00L7NjQHapy24xSa3nLvIu7xjApM8" },
   title: "Rudasingwa Cyusa Gael | Full-Stack Software Engineer",
   description: "Portfolio of Rudasingwa Cyusa Gael, a junior Full-Stack Software Engineer and UI/UX designer in Kigali, Rwanda.",
   icons: { icon: "/R Favicon.png", shortcut: "/R Favicon.png", apple: "/R Favicon.png" },
